@@ -1,8 +1,19 @@
 # SessionLab
 
-How much can a website learn about returning visitors from browser settings and IP addresses alone?
+[![Tests](https://github.com/LuisD2121/sessionlab/actions/workflows/tests.yml/badge.svg)](https://github.com/LuisD2121/sessionlab/actions/workflows/tests.yml) · **Node.js** · **Playwright** · **Chrome**
 
-SessionLab is a Node.js command-line tool for studying that question on sites you own or have permission to test. It runs isolated Chrome sessions with Playwright, measures the browser settings visible to a page, and saves a summary of each experiment.
+SessionLab is a command-line tool for comparing browser sessions on sites you own or have permission to test. It schedules concurrent Chrome sessions, isolates their browser state and writes an aggregate JSON report for each run.
+
+I built it around a question about web analytics. If one person opens the same page twice and resizes the window between visits, how many distinct profiles does the site see?
+
+## Inside a run
+
+| Engineering decision | What it does |
+| --- | --- |
+| [Bounded concurrency](src/scheduler.js) | Tracks active tasks in a Set and uses `Promise.race()` to free up a slot as soon as one finishes. |
+| [Session isolation](src/browser.js) | Reuses one Chrome process and creates a separate context for each visit. A `finally` block closes the context even when navigation fails. |
+| [Failure handling](src/worker.js) | Records a failed attempt and lets the remaining sessions continue. The CLI returns a nonzero exit code if any attempt fails. |
+| [Measurement](src/metrics.js) | Counts repeated IP observations separately from distinct combinations of browser settings. |
 
 ## Reading a run
 
