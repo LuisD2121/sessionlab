@@ -1,0 +1,12 @@
+{
+  "name": "sessionlab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Measure browser sessions and compare profile observations with Playwright",
+  "engines": { "node": ">=22.9" },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/index.js",
+    "test": "node --test"
+  },
+  "dependencies": { "playwright": "1.66.1" }
+}
