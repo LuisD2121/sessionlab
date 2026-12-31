@@ -1,0 +1,11 @@
+{
+  "attempted": 5,
+  "successful": 4,
+  "failed": 1,
+  "peakActive": 2,
+  "distinctProfiles": 4,
+  "uniqueIPs": 3,
+  "duplicateIPChecks": 2,
+  "ipCheckEnabled": true,
+  "elapsedMs": 21350
+}
